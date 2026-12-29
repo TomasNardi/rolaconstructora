@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+.env*
+*.tsbuildinfo
+*.blend1
+next-env.d.ts
+.vercel
+
+# Material interno: el repo es público y la web no lo usa
+/PENDIENTES.md
+/PROMPT.md
+/README.md
+/blender/
+/fotos-originales/
+/recorrido-guardado/
