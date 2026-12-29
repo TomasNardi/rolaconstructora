@@ -5,12 +5,16 @@ import Cifras from '@/components/Cifras';
 import Compromisos from '@/components/Compromisos';
 import Hero from '@/components/Hero';
 import Nav from '@/components/Nav';
+import ObraViva from '@/components/ObraViva';
 import Recorrido from '@/components/Recorrido';
 import Rubros from '@/components/Rubros';
 import Pie from '@/components/Pie';
-import { PORTADA } from '@/lib/site';
+import { obras, PORTADA } from '@/lib/site';
 
 const HeroModelo = dynamic(() => import('@/components/HeroModelo'));
+
+/** Primera obra con película 3D: se arma con el scroll en la home. */
+const viva = obras.find((o) => o.pelicula);
 
 export default function Home() {
   return (
@@ -18,6 +22,12 @@ export default function Home() {
       {PORTADA === 'video' ? <><Nav sobreVideo /><Hero /></> : <HeroModelo />}
       <main id="contenido">
         <Cifras />
+        {viva?.pelicula && (
+          <ObraViva archivo={viva.pelicula} datos={viva.tecnicos} encabezado={<><h2>{viva.nombre}</h2><p>{viva.lugar}</p></>} accion={<Link className="boton" href={`/obras/${viva.slug}`}>Ver la obra</Link>} alt={`Recreación 3D de ${viva.nombre} terminado, de noche`}>
+            <h3 className="titulo">{viva.nombre}</h3>
+            <p>{viva.lugar}</p>
+          </ObraViva>
+        )}
         <Rubros />
         <Recorrido />
         <section id="equipo" className="ancho dos equipo">

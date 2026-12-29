@@ -40,6 +40,8 @@ export type Obra = {
   fotoHome?: string;
   /** Película 3D que se arma con el scroll: nombre de los archivos en /public/video y /public/renders. */
   pelicula?: string;
+  /** Datos técnicos del edificio, con fuente: aparecen sobre la película y en la ficha. */
+  tecnicos?: { valor: string; rotulo: string }[];
   /** Datos por confirmar: con null no se muestran. Ver PENDIENTES.md */
   superficie: string | null; plazo: string | null; cliente: string | null; alcance: string | null;
   galeria: { src: string; alt: string; pie?: string }[];
@@ -55,7 +57,14 @@ export const obras: Obra[] = [
       { src: '/renders/obra-entregada.webp', alt: 'Recreación 3D: el sanatorio terminado e iluminado al anochecer', pie: 'Imagen ilustrativa.' },
     ] },
   { ...porConfirmar, slug: 'aeroparque', rubro: 'Oficinas', nombre: 'Aeroparque', tipo: 'Oficinas', lugar: 'Buenos Aires', foto: '/img/obras/aeroparque/01.jpg', alt: 'Fachada vidriada de las oficinas de Aeroparque', galeria: galerias['aeroparque'] },
-  { ...porConfirmar, slug: 'de-los-arcos', pelicula: 'arcos', rubro: 'Salud', nombre: 'De los Arcos', tipo: 'Centro médico', lugar: 'Buenos Aires', foto: '/img/obras/de-los-arcos/01.jpg', alt: 'Centro médico De los Arcos iluminado de noche', galeria: galerias['de-los-arcos'] },
+  { ...porConfirmar, slug: 'de-los-arcos', pelicula: 'arcos', rubro: 'Salud', nombre: 'Sanatorio de los Arcos', tipo: 'Centro médico', lugar: 'Palermo, Buenos Aires', foto: '/img/obras/de-los-arcos/01.jpg', alt: 'Sanatorio de los Arcos iluminado de noche', galeria: galerias['de-los-arcos'],
+    // Son datos del sanatorio completo, no de lo que hizo Rola. Fuente: Swiss Medical, 30/08/2012, en mercado.com.ar
+    tecnicos: [
+      { valor: '38.500 m²', rotulo: 'Superficie en dos torres' },
+      { valor: '2006', rotulo: 'Primera torre inaugurada' },
+      { valor: '2010', rotulo: 'Inicio de segunda torre' },
+      { valor: '9', rotulo: 'Quirófanos' },
+    ] },
   { ...porConfirmar, slug: 'osde-oficina-central', rubro: 'Oficinas', nombre: 'OSDE, oficina central', tipo: 'Oficinas', lugar: 'Buenos Aires', foto: '/img/obras/osde-oficina-central/01.jpg', alt: 'Trabajadores arman la estructura de la oficina central de OSDE', galeria: galerias['osde-oficina-central'] },
   { ...porConfirmar, slug: 'viviendas-canning', rubro: 'Viviendas', nombre: '252 viviendas de interés social', tipo: 'Viviendas', lugar: 'Canning, Buenos Aires', foto: '/img/obras/viviendas-canning/01.jpg', alt: 'Edificios de viviendas en construcción con andamios', galeria: galerias['viviendas-canning'] },
   { ...porConfirmar, slug: 'laboratorio-central', rubro: 'Salud', nombre: 'Laboratorio central', tipo: 'Laboratorio', lugar: 'Argentina', foto: '/img/obras/laboratorio-central/01.jpg', alt: 'Dos personas trabajan junto a los equipos del laboratorio', galeria: galerias['laboratorio-central'] },
@@ -89,8 +98,9 @@ export const paneles: { rubro: Exclude<Rubro, 'Todas' | 'Otros'>; texto: string;
   { rubro: 'Viviendas', texto: 'Edificios y conjuntos de viviendas', foto: '/img/obras/viviendas-canning/01.jpg' },
 ];
 
-/** Cifras de la home. Salen del sitio actual de Rola; las de obras se cuentan solas a partir del listado. */
-export const cifras: { valor: number; texto: string }[] = [
+/** Cifras de la home. `mas` antepone un "+". Los m² están por confirmar con Rola; las de obras se cuentan solas a partir del listado. */
+export const cifras: { valor: number; texto: string; mas?: boolean }[] = [
+  { valor: 990000, texto: 'm² construidos', mas: true },
   { valor: obras.length, texto: 'obras en Argentina' },
   { valor: obras.filter((o) => o.tipo === 'Centro médico').length, texto: 'centros médicos en Buenos Aires' },
   { valor: 252, texto: 'viviendas de interés social en Canning' },

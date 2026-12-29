@@ -21,11 +21,11 @@ export default async function Pagina({ params }: Props) {
   const i = obras.findIndex((x) => x.slug === slug);
   if (i < 0) notFound();
   const o = obras[i], otra = obras[(i + 1) % obras.length];
-  const ficha = [['Tipo', o.tipo], ['Lugar', o.lugar], ['Superficie', o.superficie], ['Plazo', o.plazo], ['Cliente', o.cliente], ['Alcance', o.alcance]].filter((f) => f[1]);
+  const ficha = [['Tipo', o.tipo], ['Lugar', o.lugar], ['Superficie', o.superficie], ['Plazo', o.plazo], ['Cliente', o.cliente], ['Alcance', o.alcance], ...(o.tecnicos ?? []).map((t) => [t.rotulo, t.valor])].filter((f) => f[1]);
   return (
     <Interior sobreVideo={!!o.pelicula}>
       {o.pelicula && (
-        <ObraViva archivo={o.pelicula} alt={`Recreación 3D de ${o.nombre} terminado, de noche`}>
+        <ObraViva archivo={o.pelicula} datos={o.tecnicos} alt={`Recreación 3D de ${o.nombre} terminado, de noche`}>
           <h1 className="titulo">{o.nombre}</h1>
           <p>{o.tipo}, {o.lugar}</p>
         </ObraViva>

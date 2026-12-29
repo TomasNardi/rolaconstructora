@@ -55,10 +55,11 @@ nav { display: flex; align-items: center; justify-content: space-between; gap: 2
 .menu-enlaces a { color: #fff; text-decoration: none; font-size: 16px; font-weight: 500; padding: 10px 0; }
 .menu-enlaces a:last-child { background: #fff; color: var(--navy); font-weight: 600; padding: 11px 22px; border-radius: 4px; }
 .menu-boton { display: none; }
-.hero-texto { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 24px; }
+.hero-texto { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 18px; padding-bottom: 28px; }
 .hero .ancho { max-width: 1800px; }
-.hero h1 { max-width: 9.2em; font-size: clamp(36px, 4.2vw, 72px); line-height: 1.04; letter-spacing: -0.022em; font-weight: 600; font-stretch: 108%; text-wrap: balance; }
-.hero-texto p { max-width: 440px; font-size: 20px; line-height: 1.45; color: var(--claro); }
+/* más fino que el logo y lejos de él: con el mismo peso y pegados se leían como un solo bloque */
+.hero h1 { max-width: 9em; font-size: clamp(38px, 4.6vw, 80px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 400; font-stretch: 100%; text-wrap: balance; }
+.hero-texto p { max-width: 480px; text-wrap: balance; font-size: 20px; line-height: 1.45; color: var(--claro); }
 .hero-base { display: flex; justify-content: center; }
 .avance { flex: 1; max-width: 560px; }
 .avance div { display: flex; justify-content: space-between; gap: 8px; }
@@ -73,16 +74,18 @@ nav { display: flex; align-items: center; justify-content: space-between; gap: 2
 /* secciones */
 /* números */
 .cifras { padding-block: 80px; }
-.cifras ul { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; }
+.cifras ul { display: grid; grid-template-columns: auto repeat(3, 1fr); margin: 0; padding: 0; list-style: none; }
 .cifras li { padding-inline: clamp(20px, 2.4vw, 36px); border-left: 1px solid #c9d2e0; font-size: 17px; line-height: 1.4; color: var(--texto); }
 .cifras li:first-child { padding-left: 0; border: 0; }
+/* ancho reservado: la columna no empuja a las demás mientras cuenta */
+.cifras li:first-child strong { min-width: 4.35em; }
 .cifras li > span:last-child { display: block; max-width: 15em; }
 .cifras strong { display: block; margin-bottom: 14px; color: var(--navy); font-size: clamp(48px, 6vw, 92px); line-height: 1; letter-spacing: -0.035em; font-weight: 600; font-stretch: 104%; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .nosotros .cifras { padding: 0 0 72px; }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* rubros */
-.rubros { padding-bottom: 96px; }
+.rubros { padding-block: 88px 96px; }
 .paneles { display: flex; gap: 16px; height: min(62vh, 560px); margin-top: 36px; }
 .paneles a { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 4px; background: var(--navy); color: #fff; text-decoration: none; transition: flex-grow .7s cubic-bezier(.2, .7, .2, 1), clip-path 1.1s cubic-bezier(.2, .7, .2, 1); }
 .paneles img { object-fit: cover; transition: scale 1.2s cubic-bezier(.2, .7, .2, 1); }
@@ -169,25 +172,53 @@ address .mapa { margin-top: 10px; font-size: 17px; text-decoration: underline; t
 .volver { display: inline-block; padding: 10px 0; margin-bottom: 10px; font-weight: 500; text-underline-offset: 4px; }
 .viva { position: relative; background: var(--navy); color: #fff; }
 .viva-fija { position: relative; height: 100lvh; overflow: hidden; }
-.viva video, .viva-noche, .viva-noche img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.viva video, .viva-noche img { object-fit: cover; }
-.viva-titulo { position: absolute; z-index: var(--z-contenido); left: max(var(--margen), calc((100vw - 1800px) / 2 + var(--margen))); bottom: calc(100lvh - 100svh + 22px); }
+.viva video, .viva-noche, .viva-noche img, .viva-inicio, .viva-inicio img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.viva video, .viva-noche img, .viva-inicio img { object-fit: cover; }
 .viva-titulo p { margin-top: 4px; font-size: 18px; color: var(--claro); }
-.viva-rotulo, .viva-saltar { position: absolute; z-index: var(--z-contenido); right: var(--margen); font-size: 15px; font-weight: 500; }
-.viva-rotulo { bottom: calc(100lvh - 100svh + 76px); padding: 3px 10px; border-radius: 4px; background: rgb(9 22 46 / .72); }
-.viva-saltar { bottom: calc(100lvh - 100svh + 28px); padding: 8px 10px; border-radius: 4px; background: rgb(9 22 46 / .72); color: #fff; text-underline-offset: 4px; }
-.viva-etapas { position: absolute; z-index: var(--z-contenido); top: 108px; left: max(var(--margen), calc((100vw - 1800px) / 2 + var(--margen))); display: grid; gap: 14px; width: 230px; margin: 0; padding: 0; list-style: none; color: var(--navy); opacity: 0; }
-.viva-etapas li { position: relative; padding-bottom: 8px; font-size: 19px; line-height: 1.2; font-weight: 500; box-shadow: inset 0 -2px rgb(11 29 58 / .18); }
-.viva-etapas li.ahora { font-weight: 700; }
-.viva-etapas li::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: var(--navy); transform: scaleX(var(--avance, 0)); transform-origin: left; }
+.viva-saltar { position: absolute; z-index: var(--z-contenido); right: var(--margen); font-size: 15px; font-weight: 500; }
+.viva-saltar { top: 104px; padding: 8px 10px; border-radius: 4px; background: rgb(9 22 46 / .72); color: #fff; text-underline-offset: 4px; }
+/* datos técnicos: entran de a uno mientras se arma la obra */
+.viva-datos { position: absolute; z-index: var(--z-contenido); top: 104px; left: max(var(--margen), calc((100vw - 1800px) / 2 + var(--margen))); width: min(25vw, 380px); color: var(--navy); opacity: 0; }
+.viva:not(.activa) .viva-datos { visibility: hidden; }
+.viva-datos h2 { font-size: clamp(26px, 2.5vw, 44px); line-height: 1.08; }
+.viva-datos h2 + p { margin-top: 6px; font-size: 17px; }
+.viva-rubro { font-size: 15px; font-weight: 600; }
+.viva-datos h2 ~ .viva-rubro { margin-top: 22px; }
+.viva-datos dl { display: grid; margin: 10px 0 0; }
+.viva-datos dl > div { display: flex; flex-direction: column-reverse; padding-block: 9px; border-top: 1px solid rgb(11 29 58 / .28); opacity: var(--ver, 0); translate: 0 calc((1 - var(--ver, 0)) * 14px); }
+.viva-datos dt { font-size: 15px; line-height: 1.3; }
+.viva-datos dd { margin: 0; font-size: clamp(24px, 2.1vw, 36px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) {
-  .viva-etapas { top: 92px; right: var(--margen); width: auto; grid-template-columns: repeat(3, auto); gap: 12px; }
-  .viva-etapas li { font-size: 15px; }
-  .viva-titulo { bottom: calc(100lvh - 100svh + 92px); }
-  .viva-rotulo { bottom: calc(100lvh - 100svh + 33px); right: auto; left: var(--margen); }
+  /* el fondo es el gris del cielo de la película: la grúa no cruza los números */
+  .viva-datos { inset: 0 0 auto; width: auto; padding: 80px var(--margen) 44px; background: linear-gradient(#dfe0e0 calc(100% - 44px), rgb(223 224 224 / 0)); }
+  .viva-datos h2 ~ .viva-rubro { margin-top: 10px; }
+  .viva-datos h2 + p { margin-top: 2px; font-size: 15px; }
+  .viva-datos dl { grid-template-columns: 1fr 1fr; column-gap: 20px; margin-top: 6px; }
+  .viva-datos dl > div { justify-content: flex-end; padding-block: 6px; }
+  .viva-datos dt { font-size: 13px; }
+  .viva-datos dd { font-size: 21px; }
+}
+/* en la home: título propio arriba, y el nombre con su botón al terminar */
+.viva-inicio { display: none; }
+/* franja azul al pie: nombre, datos y botón. Tapa la calle y se queda hasta el final */
+.viva-titulo { position: absolute; z-index: var(--z-contenido); inset: auto 0 0; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px clamp(28px, 4vw, 72px); padding: 130px max(var(--margen), calc((100vw - 1800px) / 2 + var(--margen))) calc(100lvh - 100svh + 28px); background: linear-gradient(0deg, var(--navy) 0, var(--navy) calc(100% - 130px), transparent); }
+.viva-titulo .titulo { font-size: clamp(26px, 2.3vw, 42px); }
+.viva-titulo dl { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 14px 20px; margin: 0; }
+.viva-titulo dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.viva-titulo dt { font-size: 14px; line-height: 1.3; color: var(--claro); }
+.viva-titulo dd { margin: 0; font-size: clamp(21px, 1.8vw, 32px); line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; white-space: nowrap; }
+.en-home.activa .viva-inicio { display: block; }
+.en-home.activa .viva-noche, .en-home.lista .viva-inicio { visibility: hidden; }
+@media (max-width: 900px) {
+  .viva-titulo { grid-template-columns: 1fr; justify-items: start; gap: 14px; padding-top: 80px; background: linear-gradient(0deg, var(--navy) 0, var(--navy) calc(100% - 80px), transparent); }
+  .viva-titulo p { font-size: 15px; }
+  .viva-titulo dl { width: 100%; grid-template-columns: 1fr 1fr; justify-content: normal; gap: 8px 20px; }
+  .viva-titulo dt { font-size: 13px; }
+  .viva-saltar { top: auto; bottom: calc(100lvh - 100svh + 20px); }
+  .viva:not(.en-home) .viva-titulo { padding-bottom: calc(100lvh - 100svh + 72px); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .viva.activa { height: 620vh; }
+  .viva.activa { height: 340vh; }
   .viva.activa .viva-fija { position: sticky; top: 0; }
 }
 .obra-foto { position: relative; margin-top: 36px; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; }
@@ -297,11 +328,14 @@ address .mapa { margin-top: 10px; font-size: 17px; text-decoration: underline; t
   .firma { font-size: 13px; }
 
   .cifras { padding-block: 28px; }
+  .cifras ul { grid-template-columns: repeat(3, 1fr); row-gap: 22px; }
+  .cifras li:first-child { grid-column: 1 / -1; }
+  .cifras li:nth-child(2) { padding-left: 0; border: 0; }
   .cifras li { padding-inline: 12px 0; font-size: 13px; line-height: 1.3; }
   .cifras li:not(:last-child) { padding-right: 12px; }
   .cifras strong { margin-bottom: 6px; font-size: clamp(32px, 9.5vw, 56px); }
 
-  .rubros { padding-bottom: 36px; }
+  .rubros { padding-block: 36px; }
   .paneles { gap: 8px; height: clamp(150px, 42vw, 300px); margin-top: 16px; }
   .panel-texto { padding: 12px; gap: 2px; }
   .panel-texto > span { display: none; }
@@ -334,7 +368,7 @@ address .mapa { margin-top: 10px; font-size: 17px; text-decoration: underline; t
   footer { padding-block: 36px 20px; }
   .cierre h2 { margin-bottom: 14px; font-size: 28px; }
   address { font-size: 15px; }
-  address a { font-size: 20px; }
+  address a { padding-block: 8px; font-size: 20px; }
   address .mapa { margin-top: 2px; padding-block: 8px; font-size: 15px; }
   .pie { margin-top: 24px; padding-top: 18px; gap: 10px 20px; font-size: 13px; }
   .pie-marca { margin-top: 28px; }
@@ -389,3 +423,12 @@ address .mapa { margin-top: 10px; font-size: 17px; text-decoration: underline; t
   .planta-baja .boton { padding-block: 11px; font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .menu, .menu.abierto :is(.azotea, .menu-enlaces a, .planta-baja), .ventanas i, .menu-boton span, .paneles a, .paneles img, [data-ap], .recorrido-foto, .recorrido-foto img, .recorrido-nombre, .flecha, .barra { transition: none; } .foto img { transition: none; } }
+/* celular acostado: los datos en una sola fila para que se vea la obra */
+@media (max-width: 900px) and (max-height: 500px) and (orientation: landscape) { .viva-datos dl { grid-template-columns: repeat(4, 1fr); } .viva-rubro, .viva-titulo dl { display: none; } .en-home .viva-titulo { grid-template-columns: 1fr auto; } }
+/* pantallas intermedias: los datos bajan a su propia fila */
+@media (min-width: 901px) and (max-width: 1240px) { .viva-titulo { grid-template-columns: 1fr auto; } .viva-titulo dl { grid-area: 2 / 1 / auto / span 2; } }
+/* home en celular y tablet: el mismo aire en todas las secciones */
+@media (max-width: 900px) {
+  .rubros, .recorrido-texto, .equipo { padding-block: clamp(52px, 8.5vw, 72px); }
+  .rubros .paneles, .recorrido ul { margin-top: 22px; }
+}

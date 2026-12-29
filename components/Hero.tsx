@@ -101,8 +101,8 @@ export default function Hero() {
       <div className="velo" />
       <div className="ancho hero-capa">
         <div className="hero-texto">
-          <h1>Construimos centros médicos, oficinas y viviendas.</h1>
-          <p>En Buenos Aires y Comodoro Rivadavia.</p>
+          <h1>Del plano a la obra entregada.</h1>
+          <p>Construimos centros médicos, oficinas y viviendas en Buenos Aires y Comodoro Rivadavia.</p>
           <div className="acciones">
             <Link className="boton" href="/contacto">Escribinos</Link>
             <Link className="boton borde" href="/obras">Ver obras</Link>
