@@ -8,7 +8,9 @@ export const PORTADA: 'video' | 'modelo' = 'video';
 /** Subir este número cada vez que cambian los videos o las fotos de la portada: evita ver versiones viejas en caché. */
 export const VERSION_PORTADA = 6;
 
-export const sitio = 'https://rolaconstructora.com';
+/** Dirección pública. En Vercel toma sola el dominio de producción: *.vercel.app primero, el propio cuando se conecte. */
+const dominio = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const sitio = dominio ? `https://${dominio}` : 'https://rolaconstructora.com';
 
 export const enlaces = [
   { href: '/obras', texto: 'Obras' },
